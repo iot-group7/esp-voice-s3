@@ -1,0 +1,22 @@
+menu "Voice Car S3 (MQTT Sender)"
+
+config WIFI_SSID
+    string "WiFi SSID"
+    default "MyRouter"
+    help
+        SSID of the AP to connect to.
+
+config WIFI_PASS
+    string "WiFi Password"
+    default "mypassword"
+    help
+        Password of the AP.
+
+config MQTT_BROKER_URI
+    string "MQTT Broker URI"
+    default "mqtt://192.168.4.1:1883"
+    help
+        URI: mqtt://host:1883 (no TLS) or mqtts://host:8883 (TLS).
+        For TLS, enable CONFIG_MQTT_TRANSPORT_SSL and set certificate in code/sdkconfig.
+
+endmenu

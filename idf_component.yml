@@ -1,0 +1,5 @@
+## Voice car S3: 语音识别 + MQTT 控制
+## 依赖 ESP-SR 做离线语音识别；SparkBot 板需 ES8311 初始化麦克风
+dependencies:
+  espressif/esp-sr: "^2.3.1"
+  espressif/es8311: "^1.0.0"

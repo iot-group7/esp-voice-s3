@@ -1,0 +1,11 @@
+# ESP-IDF 构建与组件
+build/
+managed_components/
+dependencies.lock
+
+# 本地配置（每人不同）
+sdkconfig
+
+# 可选：IDE/系统
+.vscode/
+.DS_Store

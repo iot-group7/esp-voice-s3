@@ -1,0 +1,54 @@
+menu "Audio Media HAL (Voice Car S3)"
+
+choice AUDIO_BOARD
+    prompt "Audio hardware board"
+    default ESP32_S3_EYE_BOARD
+    help
+        Select an audio board to use.
+        - ESP32-S3-EYE: 官方板，I2S 麦 (SCLK=41, LRCK=42, SDIN=2).
+        - ESP-SparkBot/小智: 使用 ES8311，I2S 常用 (BCK=5, LRCK=4, DIN=6)，若 peak 仍为 0 请查板子原理图确认引脚。
+
+config ESP32_S3_EYE_BOARD
+    bool "ESP32-S3-EYE"
+    depends on IDF_TARGET_ESP32S3
+
+config SPARKBOT_BOARD
+    bool "ESP-SparkBot / 小智 (ES8311)"
+    depends on IDF_TARGET_ESP32S3
+endchoice
+
+if SPARKBOT_BOARD
+comment "SparkBot ES8311 I2C（官方 BSP: SDA=4, SCL=5）"
+config SPARKBOT_I2C_SDA
+    int "I2C SDA GPIO"
+    default 4
+    help
+        乐鑫官方 esp_sparkbot BSP 定义为 GPIO4。勿改除非板子不同。
+
+config SPARKBOT_I2C_SCL
+    int "I2C SCL GPIO"
+    default 5
+    help
+        乐鑫官方 esp_sparkbot BSP 定义为 GPIO5。勿改除非板子不同。
+
+comment "SparkBot I2S 引脚（官方 esp_sparkbot_bsp.h: LCLK=41, SCLK=39, DIN=40）"
+config SPARKBOT_I2S_LRCK
+    int "I2S LRCK/WS GPIO"
+    default 41
+    help
+        官方 BSP: BSP_I2S_LCLK = 41。
+
+config SPARKBOT_I2S_SCLK
+    int "I2S BCLK GPIO"
+    default 39
+    help
+        官方 BSP: BSP_I2S_SCLK = 39。
+
+config SPARKBOT_I2S_DIN
+    int "I2S DIN (麦数据入) GPIO"
+    default 40
+    help
+        官方 BSP: BSP_I2S_DSIN = 40，ES8311 数据进 ESP32。
+endif
+
+endmenu

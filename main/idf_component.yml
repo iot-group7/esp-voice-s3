@@ -1,0 +1,4 @@
+## main 组件显式依赖 esp-sr、es8311（SparkBot 麦用），便于组件管理器下载
+dependencies:
+  espressif/esp-sr: "^2.3.1"
+  espressif/es8311: "^1.0.0"
